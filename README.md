@@ -8,8 +8,8 @@ can draw itself. Composer for the PHP
 
 Requires PHP 8.1, ACF Pro 6 and Vite 8, plus Timber 2 for `TimberRenderer` and `TimberEntities`.
 
-Its version is in `composer.json` and `package.json`, kept the same: bump both, then
-`composer update we-go/wp-go-blocks`.
+Its version is in `composer.json` and `package.json`, kept the same: bump both and add the
+version's entry to `CHANGELOG.md`, then `composer update we-go/wp-go-blocks`.
 
 ## Setup
 
