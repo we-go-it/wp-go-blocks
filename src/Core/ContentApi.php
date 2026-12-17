@@ -54,12 +54,12 @@ use WpGo\Blocks\Renderer\PayloadRenderer;
  */
 final class ContentApi
 {
-    public const NAMESPACE = 'wp-go-blocks/v1';
+    public const REST_NAMESPACE = 'wp-go-blocks/v1';
 
     /** On `rest_api_init`. */
     public static function register(): void
     {
-        register_rest_route(self::NAMESPACE, '/content', [
+        register_rest_route(self::REST_NAMESPACE, '/content', [
             'methods'             => 'GET',
             'callback'            => [self::class, 'respond'],
             'permission_callback' => '__return_true',
@@ -70,7 +70,7 @@ final class ContentApi
             ],
         ]);
 
-        register_rest_route(self::NAMESPACE, '/content', [
+        register_rest_route(self::REST_NAMESPACE, '/content', [
             'methods'             => 'POST',
             'callback'            => [self::class, 'preview'],
             'permission_callback' => static fn (\WP_REST_Request $request) => current_user_can('edit_post', (int) $request['post_id']),
@@ -80,7 +80,7 @@ final class ContentApi
             ],
         ]);
 
-        register_rest_route(self::NAMESPACE, '/site', [
+        register_rest_route(self::REST_NAMESPACE, '/site', [
             'methods'             => 'GET',
             'callback'            => [self::class, 'site'],
             'permission_callback' => '__return_true',

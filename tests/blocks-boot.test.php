@@ -68,8 +68,10 @@ same(["WpGo\\Blocks\\boot(): can't read $missing, so its settings are the defaul
 check('and, with no renderer given, the call throws', $result['error'] !== null);
 
 $comment = $fixtures . '/blocks-configs/comment.json';
+json_decode((string) file_get_contents($comment));
+$error = json_last_error_msg(); // PHP 8.6 adds where in the file
 same(
-    ["WpGo\\Blocks\\boot(): $comment is not valid JSON (Syntax error), so its settings are the defaults"],
+    ["WpGo\\Blocks\\boot(): $comment is not valid JSON ($error), so its settings are the defaults"],
     wgt_boot($comment)['warnings'],
     'a file with a comment (JSON has none): a warning with the parser\'s error'
 );
